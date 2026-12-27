@@ -1,20 +1,20 @@
-set -xe
+set -e
 guix-daemon \
     --no-offload \
     --allow-aslr \
     --disable-chroot \
     --build-users-group=guixbuild \
-    &
+    >/dev/null 2>&1 &
 DAEMON_PID=$!
 cleanup() {
-    kill $DAEMON_PID || true
-    wait $DAEMON_PID || true
+    kill $DAEMON_PID >/dev/null 2>&1 || true
+    wait $DAEMON_PID >/dev/null 2>&1 || true
 }
 trap cleanup EXIT INT TERM HUP
 READY=0
 ATTEMPT=0
 while [ $ATTEMPT -lt 60 ]; do
-    if guix gc --list-failures; then
+    if guix gc --list-failures >/dev/null 2>&1; then
         READY=1
         break
     fi

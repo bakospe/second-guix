@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 
-set -xe
+set -e
 if [ -z "$SECOND_GUIX_STATE_DIR" ]; then
-    echo "second-guix.sh: SECOND_GUIX_STATE_DIR must be set"
+    echo "second-guix: SECOND_GUIX_STATE_DIR must be set" >&2
     exit 1
 fi
 SECOND_GUIX_STATE_DIR=$(realpath -m "$SECOND_GUIX_STATE_DIR")
-if [ "$SECOND_GUIX_FORCE_REBUILD" = "1" ] || ! docker image inspect second-guix; then
+if [ "$SECOND_GUIX_FORCE_REBUILD" = "1" ] || ! docker image inspect second-guix >/dev/null 2>&1; then
     docker build -t second-guix $(dirname "$(realpath "$0")")
 fi
+eval "$SECOND_GUIX_DOCKER_EXTRA_ARGS"
 docker run \
+    "${DOCKER_EXTRA_ARGS[@]}" \
     -it \
     -v "$SECOND_GUIX_STATE_DIR/gnu/store:/gnu/store" \
     -v "$SECOND_GUIX_STATE_DIR/var/guix:/var/guix" \
