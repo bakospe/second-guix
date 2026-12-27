@@ -17,6 +17,7 @@ docker run \
     -v "$HOME/.cache/second-guix:/root/.cache/guix" \
     -v "$HOME/.config/second-guix:/root/.config/guix" \
     -v "$HOME/.config/guix/channels.scm:/root/.config/guix/channels.scm:ro" \
+    -v /etc/hosts:/etc/hosts:ro \
     --rm \
     second-guix \
     /bin/bash main.sh "$@"
