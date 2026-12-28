@@ -12,7 +12,6 @@ fi
 eval "$SECOND_GUIX_DOCKER_EXTRA_ARGS"
 docker run \
     "${DOCKER_EXTRA_ARGS[@]}" \
-    -it \
     -v "$SECOND_GUIX_STATE_DIR/gnu/store:/gnu/store" \
     -v "$SECOND_GUIX_STATE_DIR/var/guix:/var/guix" \
     -v "$SECOND_GUIX_STATE_DIR/var/log/guix:/var/log/guix" \
@@ -22,5 +21,5 @@ docker run \
     -v /etc/hosts:/etc/hosts:ro \
     --rm \
     second-guix \
-    /bin/bash main.sh "$@"
+    /bin/bash /app/main.sh "$@"
 
