@@ -19,6 +19,9 @@ docker run \
     -v "$HOME/.config/second-guix:/root/.config/guix" \
     -v "$HOME/.config/guix/channels.scm:/root/.config/guix/channels.scm:ro" \
     -v /etc/hosts:/etc/hosts:ro \
+    --cap-add=SYS_ADMIN \
+    --cap-add=NET_ADMIN \
+    --security-opt seccomp=unconfined \
     --rm \
     second-guix \
     /bin/bash /app/main.sh "$@"

@@ -2,12 +2,11 @@ set -e
 guix-daemon \
     --no-offload \
     --allow-aslr \
-    --disable-chroot \
     --build-users-group=guixbuild \
     >/dev/null 2>&1 &
 DAEMON_PID=$!
 cleanup() {
-    kill $DAEMON_PID >/dev/null 2>&1 || true
+    kill $DAEMON_PID $GUIX_PID >/dev/null 2>&1 || true
     wait $DAEMON_PID >/dev/null 2>&1 || true
 }
 trap cleanup EXIT INT TERM HUP
@@ -23,5 +22,7 @@ while [ $ATTEMPT -lt 60 ]; do
     ATTEMPT=$((ATTEMPT + 1))
 done
 [ "$READY" = 1 ]
-guix "$@"
+guix "$@" &
+GUIX_PID=$!
+wait $GUIX_PID
 
